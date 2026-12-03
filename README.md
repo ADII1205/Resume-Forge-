@@ -1,5 +1,7 @@
 # Resume Forge
 
+**[Open the live demo on Vercel ↗](https://resume-forge-beryl-rho.vercel.app/)**
+
 **Local-first resume design studio** · JavaScript / HTML / CSS · Prototype
 
 A responsive resume editor with a real-time printable preview, local draft persistence, three accent themes, JSON import/export and a section-completeness indicator (not an ATS score).
