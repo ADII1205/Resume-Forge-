@@ -8,14 +8,21 @@ A responsive resume editor with a real-time printable preview, local draft persi
 
 ## Run locally
 
-Requires Python 3 for serving or any static web server.
+Start a static server with Python 3:
 
 ```sh
 python -m http.server 8000
-# Open http://localhost:8000
+```
+
+Open http://localhost:8000 in your browser. The server runs in the foreground; keep that terminal open while using the app.
+
+In a separate terminal, run the dependency-free unit tests with Node.js 20+:
+
+```sh
 npm test
-````
-Node.js 20+ runs the dependency-free unit tests. No package installation or API key is required.
+```
+
+No package installation or API key is required.
 
 ## Architecture
 
