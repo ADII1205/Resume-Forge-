@@ -14,3 +14,12 @@ test('normalization keeps the supported fields and section order',()=>{
  assert.deepEqual(sections(input),[['Profile','S'],['Experience','E'],['Projects','P'],['Education','D'],['Skills','JS']]);
  assert.equal(input.projects,' P ');
 });
+
+test('normalization ignores inherited fields and non-record arrays',()=>{
+ const inherited=Object.create({name:'Inherited',role:'Not supplied'}); inherited.skills=' JavaScript ';
+ assert.equal(normalize(inherited).name,'');
+ assert.equal(normalize(inherited).role,'');
+ assert.equal(normalize(inherited).skills,'JavaScript');
+ const invalid=[]; invalid.name='Not a record';
+ assert.deepEqual(normalize(invalid),normalize({}));
+});
