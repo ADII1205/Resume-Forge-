@@ -23,3 +23,12 @@ export function parseDraft(text) {
  }
  return draft;
 }
+
+export function plainText(input) {
+ const draft=normalize(input);
+ const contact=[draft.email,draft.location].filter(Boolean).join(' | ');
+ const header=[draft.name,draft.role,contact].filter(Boolean).join('\n');
+ const blocks=sections(draft).map(([title,body])=>title.toUpperCase()+'\n'+body);
+ const text=[header,...blocks].filter(Boolean).join('\n\n');
+ return text ? text+'\n' : '';
+}

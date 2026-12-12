@@ -4,7 +4,7 @@
 
 **Local-first resume design studio** · JavaScript / HTML / CSS · Prototype
 
-A responsive resume editor with a real-time printable preview, local draft persistence, three accent themes, JSON import/export and a section-completeness indicator (not an ATS score).
+A responsive resume editor with a real-time printable preview, local draft persistence, three accent themes, plain-text export, JSON import/export and a section-completeness indicator (not an ATS score).
 
 ## Run locally
 
