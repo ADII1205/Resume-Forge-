@@ -17,4 +17,5 @@ function download(content,type,filename){
 }
 $('text').onclick=()=>download(plainText(data),'text/plain;charset=utf-8','resume.txt');
 $('export').onclick=()=>download(JSON.stringify(data,null,2),'application/json','resume.json');
+$('chooseDraft').onclick=()=>$('import').click();
 $('import').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>maxDraftBytes)throw Error('File exceeds 256 KiB');const draft=parseDraft(await f.text());if(Object.values(data).some(Boolean)&&!confirm('Replace current draft?'))return;data=draft;fill();save()}catch(err){$('status').textContent='Import failed: '+err.message}finally{e.target.value=''}};fill();
