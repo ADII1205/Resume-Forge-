@@ -1,4 +1,6 @@
 const fieldLimit=4000;
+// Nine fields can each require six bytes per escaped UTF-16 code unit.
+export const maxDraftBytes=256*1024;
 export function normalize(input) {
  const x=input&&typeof input==="object"&&!Array.isArray(input)?input:{};
  const clean=v=>typeof v==="string"?v.trim().slice(0,fieldLimit):"";
