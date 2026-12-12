@@ -1,4 +1,4 @@
-import {test} from 'node:test';import assert from 'node:assert/strict';import {maxDraftBytes,parseDraft,normalize,sections,completeness} from '../model.js';
+import {test} from 'node:test';import assert from 'node:assert/strict';import {plainText,maxDraftBytes,parseDraft,normalize,sections,completeness} from '../model.js';
 test('normalizes and rejects non-string fields',()=>{assert.equal(normalize({name:' Ada ',role:9}).name,'Ada');assert.equal(normalize({role:9}).role,'')});test('omits empty sections',()=>assert.deepEqual(sections({skills:'JS'}),[['Skills','JS']]));test('empty and complete score',()=>{assert.equal(completeness({}),0);assert.equal(completeness({name:'A',role:'B',summary:'C',experience:'D',education:'E',skills:'F'}),100)});test('caps field lengths',()=>assert.equal(normalize({name:'x'.repeat(5000)}).name.length,4000));
 
 
@@ -40,4 +40,10 @@ test('every full-length multilingual draft fits the import byte limit',()=>{
   assert.ok(Buffer.byteLength(raw)<=maxDraftBytes);
   assert.deepEqual(parseDraft(raw),draft);
  }
+});
+
+test('plain text omits preview placeholders and preserves Unicode and line breaks',()=>{
+ assert.equal(plainText({}),'');
+ assert.equal(plainText({name:'  अमर ',location:'Pune',experience:'One\nTwo',skills:'Go'}),
+  'अमर\nPune\n\nEXPERIENCE\nOne\nTwo\n\nSKILLS\nGo\n');
 });
